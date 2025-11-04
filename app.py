@@ -12,7 +12,7 @@ def generate_token(n=32):
     return secrets.token_urlsafe(n)[:n]
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-DB_PATH   = os.path.join(BASE_DIR, "pedidos.db")
+DB_PATH   = os.getenv("DB_PATH", os.path.join(BASE_DIR, "pedidos.db"))
 
 def get_db():
     if "db" not in g:
